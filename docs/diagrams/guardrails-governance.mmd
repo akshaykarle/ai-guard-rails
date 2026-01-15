@@ -1,0 +1,124 @@
+graph TB
+    subgraph "LAYER 1: Central Governance"
+        direction LR
+        ARCH[<b>Architecture Team</b><br/>Define standards<br/>Monitor compliance<br/>Update policies]
+        CONFIG[<b>Central Configuration</b><br/>CLAUDE.md files<br/>MCP Servers<br/>Policy Rules]
+        API[<b>Compliance API</b><br/>Real-time access<br/>Usage tracking<br/>Data retention]
+    end
+
+    subgraph "LAYER 2: Guardrail Types"
+        direction LR
+        SEC[<b>Security</b><br/>✓ Vuln scanning<br/>✓ Dependency analysis<br/>✓ Secrets detection<br/>✓ Access control]
+        ARCHG[<b>Architecture</b><br/>✓ Pattern compliance<br/>✓ API standards<br/>✓ Service boundaries<br/>✓ Tech stack rules]
+        QUAL[<b>Code Quality</b><br/>✓ Style enforcement<br/>✓ Complexity limits<br/>✓ Test coverage<br/>✓ Documentation]
+        COMP[<b>Compliance</b><br/>✓ Audit logging<br/>✓ Data governance<br/>✓ Retention policies<br/>✓ License checks]
+    end
+
+    subgraph "LAYER 3: Distributed Teams"
+        direction TB
+        subgraph TEAM_A["Team A: Payment Service"]
+            CA[Claude Agent A]
+            DA[Developers]
+        end
+        subgraph TEAM_B["Team B: User Service"]
+            CB[Claude Agent B]
+            DB[Developers]
+        end
+        subgraph TEAM_C["Team C: Analytics Service"]
+            CC[Claude Agent C]
+            DC[Developers]
+        end
+    end
+
+    subgraph "LAYER 4: Enforcement Points"
+        direction LR
+        E1[<b>Pre-Check</b><br/>Policy validation<br/>before generation]
+        E2[<b>Real-Time</b><br/>File-level scan<br/>during editing]
+        E3[<b>Post-Action</b><br/>Dependency check<br/>after install]
+        E4[<b>Continuous</b><br/>Async monitoring<br/>behavior analysis]
+    end
+
+    subgraph "LAYER 5: Feedback Loop"
+        direction LR
+        F1[<b>Immediate</b><br/>Auto-correction<br/>in session]
+        F2[<b>Async Alert</b><br/>Flagged for<br/>remediation]
+        F3[<b>Dashboard</b><br/>Analytics<br/>Audit trail]
+    end
+
+    ARCH -->|Maintain| CONFIG
+    ARCH -->|Monitor| API
+
+    CONFIG -.->|Distribute| SEC
+    CONFIG -.->|Distribute| ARCHG
+    CONFIG -.->|Distribute| QUAL
+    CONFIG -.->|Distribute| COMP
+
+    SEC ==>|Enforce on| CA
+    SEC ==>|Enforce on| CB
+    SEC ==>|Enforce on| CC
+
+    ARCHG ==>|Enforce on| CA
+    ARCHG ==>|Enforce on| CB
+    ARCHG ==>|Enforce on| CC
+
+    QUAL ==>|Enforce on| CA
+    QUAL ==>|Enforce on| CB
+    QUAL ==>|Enforce on| CC
+
+    COMP ==>|Enforce on| CA
+    COMP ==>|Enforce on| CB
+    COMP ==>|Enforce on| CC
+
+    CA -->|Stage 1| E1
+    CA -->|Stage 2| E2
+    CA -->|Stage 3| E3
+    CA -->|Stage 4| E4
+
+    CB -->|Stage 1| E1
+    CB -->|Stage 2| E2
+    CB -->|Stage 3| E3
+    CB -->|Stage 4| E4
+
+    CC -->|Stage 1| E1
+    CC -->|Stage 2| E2
+    CC -->|Stage 3| E3
+    CC -->|Stage 4| E4
+
+    E1 -->|Issues| F1
+    E2 -->|Issues| F1
+    E3 -->|Issues| F1
+    E4 -->|Risks| F2
+
+    F1 -.->|Correct| CA
+    F1 -.->|Correct| CB
+    F1 -.->|Correct| CC
+
+    F2 -->|Report| F3
+    API -->|Feed| F3
+    F3 -->|Inform| ARCH
+
+    DA -->|Use| CA
+    DB -->|Use| CB
+    DC -->|Use| CC
+
+    style ARCH fill:#e74c3c,stroke:#c0392b,stroke-width:4px,color:#fff
+    style CONFIG fill:#3498db,stroke:#2980b9,stroke-width:3px,color:#fff
+    style API fill:#3498db,stroke:#2980b9,stroke-width:3px,color:#fff
+
+    style SEC fill:#e67e22,stroke:#d35400,stroke-width:2px
+    style ARCHG fill:#e67e22,stroke:#d35400,stroke-width:2px
+    style QUAL fill:#e67e22,stroke:#d35400,stroke-width:2px
+    style COMP fill:#e67e22,stroke:#d35400,stroke-width:2px
+
+    style CA fill:#2ecc71,stroke:#27ae60,stroke-width:2px
+    style CB fill:#2ecc71,stroke:#27ae60,stroke-width:2px
+    style CC fill:#2ecc71,stroke:#27ae60,stroke-width:2px
+
+    style E1 fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+    style E2 fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+    style E3 fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+    style E4 fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+
+    style F1 fill:#1abc9c,stroke:#16a085,stroke-width:2px
+    style F2 fill:#e74c3c,stroke:#c0392b,stroke-width:2px,color:#fff
+    style F3 fill:#f39c12,stroke:#e67e22,stroke-width:3px

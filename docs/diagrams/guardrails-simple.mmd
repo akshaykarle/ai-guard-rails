@@ -1,0 +1,67 @@
+graph TB
+    ARCH[🏛️ Architecture Team<br/><b>Define Once</b><br/>Central governance & standards]
+
+    subgraph "Guardrail Types"
+        SEC[🔒 Security<br/>Vulnerabilities<br/>Secrets<br/>Dependencies]
+        PAT[🏗️ Architecture<br/>Patterns<br/>APIs<br/>Service boundaries]
+        QUAL[✨ Quality<br/>Style<br/>Tests<br/>Complexity]
+        COMP[📋 Compliance<br/>Audit<br/>Privacy<br/>Licensing]
+    end
+
+    subgraph "Distributed Teams - Enforce Everywhere"
+        direction LR
+        T1[Team A<br/>Payment]
+        T2[Team B<br/>User]
+        T3[Team C<br/>Analytics]
+        T4[Team N<br/>...]
+    end
+
+    MONITOR[👁️ Continuous Monitoring<br/>Real-time validation<br/>Automatic correction]
+    DASH[📊 Governance Dashboard<br/>Compliance metrics<br/>Usage analytics<br/>Audit trail]
+
+    ARCH -->|Configure| SEC
+    ARCH -->|Configure| PAT
+    ARCH -->|Configure| QUAL
+    ARCH -->|Configure| COMP
+
+    SEC -.->|Auto-enforce| T1
+    SEC -.->|Auto-enforce| T2
+    SEC -.->|Auto-enforce| T3
+    SEC -.->|Auto-enforce| T4
+
+    PAT -.->|Auto-enforce| T1
+    PAT -.->|Auto-enforce| T2
+    PAT -.->|Auto-enforce| T3
+    PAT -.->|Auto-enforce| T4
+
+    QUAL -.->|Auto-enforce| T1
+    QUAL -.->|Auto-enforce| T2
+    QUAL -.->|Auto-enforce| T3
+    QUAL -.->|Auto-enforce| T4
+
+    COMP -.->|Auto-enforce| T1
+    COMP -.->|Auto-enforce| T2
+    COMP -.->|Auto-enforce| T3
+    COMP -.->|Auto-enforce| T4
+
+    T1 -->|Usage data| MONITOR
+    T2 -->|Usage data| MONITOR
+    T3 -->|Usage data| MONITOR
+    T4 -->|Usage data| MONITOR
+
+    MONITOR -->|Insights| DASH
+    DASH -->|Inform policy| ARCH
+
+    style ARCH fill:#e74c3c,stroke:#c0392b,stroke-width:4px,color:#fff
+    style DASH fill:#f39c12,stroke:#e67e22,stroke-width:3px,color:#000
+    style MONITOR fill:#9b59b6,stroke:#8e44ad,stroke-width:2px,color:#fff
+
+    style SEC fill:#e67e22,stroke:#d35400,stroke-width:2px,color:#fff
+    style PAT fill:#3498db,stroke:#2980b9,stroke-width:2px,color:#fff
+    style QUAL fill:#2ecc71,stroke:#27ae60,stroke-width:2px,color:#fff
+    style COMP fill:#95a5a6,stroke:#7f8c8d,stroke-width:2px,color:#fff
+
+    style T1 fill:#ecf0f1,stroke:#34495e,stroke-width:2px
+    style T2 fill:#ecf0f1,stroke:#34495e,stroke-width:2px
+    style T3 fill:#ecf0f1,stroke:#34495e,stroke-width:2px
+    style T4 fill:#ecf0f1,stroke:#34495e,stroke-width:2px

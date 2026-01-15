@@ -1,0 +1,69 @@
+sequenceDiagram
+    participant Dev as Developer
+    participant Claude as Claude Code Agent
+    participant Guards as Guardrails Engine
+    participant Codacy as Security Scanner
+    participant Monitor as Continuous Monitor
+    participant Dashboard as Governance Dashboard
+
+    Note over Dev,Dashboard: Stage 1: Pre-Check
+
+    Dev->>Claude: Request: "Add user authentication endpoint"
+    Claude->>Guards: Pre-execution policy check
+    Guards->>Guards: Validate against org policies
+    Guards-->>Claude: ✓ Approved (matches auth patterns)
+
+    Note over Dev,Dashboard: Stage 2: Real-Time Analysis
+
+    Claude->>Claude: Generate authentication code
+    Claude->>Codacy: Analyze generated file (auth.js)
+    Codacy->>Codacy: Run security rules
+    Codacy-->>Claude: ⚠️ 6 issues found:<br/>- Weak password hashing<br/>- Missing rate limiting<br/>- SQL injection risk
+
+    Claude->>Claude: Auto-correct all issues:<br/>- Use bcrypt for hashing<br/>- Add express-rate-limit<br/>- Use parameterized queries
+
+    Claude->>Codacy: Re-analyze corrected code
+    Codacy-->>Claude: ✓ Clean - no issues
+
+    Claude->>Dev: Present corrected authentication code
+
+    Note over Dev,Dashboard: Stage 3: Post-Action Validation
+
+    Dev->>Claude: "Install the dependencies we need"
+    Claude->>Guards: Post-action dependency scan
+    activate Guards
+    Guards->>Codacy: Run Trivy scan on package.json
+    Codacy->>Codacy: Check npm registry for CVEs
+    Codacy-->>Guards: ❌ Vulnerability found:<br/>lodash@4.17.19 has CVE-2020-8203
+    Guards-->>Claude: ⛔ Blocked - vulnerability detected
+    deactivate Guards
+
+    Claude->>Dev: ⚠️ Cannot install lodash@4.17.19<br/>Vulnerability: Prototype Pollution<br/>Suggestion: Use lodash@4.17.21 or native methods
+
+    Dev->>Claude: "Use the safe version"
+    Claude->>Guards: Validate lodash@4.17.21
+    Guards->>Codacy: Scan new version
+    Codacy-->>Guards: ✓ Clean
+    Guards-->>Claude: ✓ Approved
+    Claude->>Dev: ✓ Installing lodash@4.17.21
+
+    Note over Dev,Dashboard: Stage 4: Continuous Monitoring (Background)
+
+    par Background Monitoring
+        Monitor->>Claude: Analyze session transcript
+        Monitor->>Monitor: Detect patterns:<br/>- File access locations<br/>- API calls made<br/>- Commands executed
+        alt No Anomalies
+            Monitor->>Dashboard: ✓ Normal behavior logged
+        else Anomaly Detected
+            Monitor->>Dashboard: ⚠️ Flag: Unusual file access to /etc/
+            Dashboard->>Dashboard: Queue for security review
+        end
+    end
+
+    Note over Dev,Dashboard: Feedback & Governance
+
+    Dashboard->>Dashboard: Aggregate usage data:<br/>- 47 code generations today<br/>- 23 auto-corrections<br/>- 2 blocked dependencies<br/>- 0 anomalies
+
+    Dashboard->>Dashboard: Track compliance metrics:<br/>- Security: 98% pass<br/>- Architecture: 100% pass<br/>- Quality: 94% pass
+
+    Note over Dashboard: Architecture team reviews<br/>dashboard weekly to<br/>inform policy updates
